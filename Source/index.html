@@ -96,11 +96,19 @@ html[dir="rtl"] .brand small{text-align:right}
 @media (max-width:1060px){.nav nav{display:none}.nav .cta{margin-inline-start:auto}}
 @media (max-width:560px){
   .nav{gap:10px;height:60px;padding-inline:var(--gut) calc(var(--gut) + 54px)}
-  .brand img{width:38px;height:38px}.brand{gap:9px}.brand b{font-size:.94rem}.brand small,.lang{display:none}
+  .brand img{width:38px;height:38px}.brand{gap:9px}.brand b{font-size:.94rem}.brand small{display:none}
+  /* phones: the language button stays in the bar (Jafar, 2026-11-29: "put the language at the top"); the quote button
+     makes room for it with a shorter label ("عرض سعر" / "Quote") */
+  .nav{gap:8px}
   .nav .cta{padding:8px 11px;font-size:.84rem}
+  .nav .cta .xw{display:none}
+  html[lang="en"] .nav .cta{text-transform:capitalize}
+  .nav .lang{min-width:40px;padding:8px 6px;font-size:.84rem}
+  html[lang="ar"] .brand b{line-height:1.2}
   html[lang="en"] .brand b{font-size:.92rem;line-height:1.12;white-space:normal;max-width:6.4em}
   .menu{top:8px;min-width:44px;padding:0 12px}.menu span{display:none}
 }
+@media (max-width:389px){html[lang="ar"] .brand b{white-space:normal;max-width:4.7em}}
 @media (max-width:372px){.brand .bn{display:none}}
 .scrim{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .drawer{position:fixed;inset-block:0;inset-inline-end:0;z-index:80;width:min(400px,90vw);background:var(--char);border-inline-start:1px solid var(--line);display:flex;flex-direction:column;padding:12px 24px 24px;transform:translateX(100%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),visibility .45s;overflow-y:auto}
@@ -628,7 +636,7 @@ html[lang="en"] .fgrid h4{font-family:var(--f-en)}
     <a href="#projects"><span data-lang="ar">المشاريع</span><span data-lang="en">Projects</span></a>
     <a href="#services"><span data-lang="ar">الخدمات</span><span data-lang="en">Services</span></a>
   </nav>
-  <a class="ghost fill cta" href="#quote"><span data-lang="ar">اطلب عرض سعر</span><span data-lang="en">Request a quote</span></a>
+  <a class="ghost fill cta" href="#quote"><span data-lang="ar"><span class="xw">اطلب </span>عرض سعر</span><span data-lang="en"><span class="xw">Request a </span>quote</span></a>
   <button class="ghost lang" id="langBtn" type="button">EN</button>
 </header>
 <!-- the menu button stays on screen even while the bar slides away -->

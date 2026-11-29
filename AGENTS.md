@@ -126,6 +126,8 @@ the behaviours to keep, open requests, and the change log shared by Claude and C
 6. Keep: the side menu (`#menuBtn` floats at the top corner and stays visible while the bar hides; `#drawer` lists every section,
    the quote button, Instagram, language, the legal links and the admin panel link; Escape, the backdrop and any link close it).
    Arabic RTL by default with the AR/EN toggle (localStorage key `jec-lang`, wrapped in try/catch; the old key `jec-poc-lang` is only read),
+   with the language button in the top bar on every width, phones too (Jafar, 2026-11-29: "put the language at the top";
+   on phones the quote button shortens to «عرض سعر» / "Quote" to make room, and the Arabic name takes two lines under 390 px),
    `prefers-reduced-motion` handling, the slim nav that hides on scroll down, the quote estimator and the Instagram DM link.
 7. Film player: desktop `VScrub` seeks H.264 clips frame by frame; every touch device (phones, iPad, any width) and screens ≤820 px
    (`lite`) use `Scrub`, which draws WebP tiles (4 frames of 960×540 per tile). Smooth scrolling on phones: `Source/assets/tiles-worker.js`
