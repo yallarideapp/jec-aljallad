@@ -338,40 +338,6 @@ html[lang="ar"] .cap h2{font-size:clamp(1.8rem,3.6vw,3rem)}
 .s.lt{background:var(--paper);color:var(--text)}
 .s.mist{background:var(--mist);color:var(--text)}
 .s .in{max-width:var(--max);margin-inline:auto}
-
-/* five pages in one document: <html data-view> names the page on screen and the sections of the others are not drawn
-   (PAGES in the script). Without the script there is no data-view and the whole site reads as one long page */
-html[data-view="home"] main>section:not([data-page~="home"]),
-html[data-view="how"] main>section:not([data-page~="how"]),
-html[data-view="projects"] main>section:not([data-page~="projects"]),
-html[data-view="services"] main>section:not([data-page~="services"]),
-html[data-view="quote"] main>section:not([data-page~="quote"]){display:none}
-/* the first section of each of the other pages starts under the bar, not behind it */
-.s.pfirst{padding-top:clamp(108px,11vw,152px)}
-.nav nav a[aria-current="page"]{color:#fff;border-bottom-color:var(--gold)}
-/* the heading a new page starts at takes the focus for keyboards and screen readers; it is not a control, so no ring */
-main h1[tabindex="-1"]:focus,main h2[tabindex="-1"]:focus{outline:none}
-.dlinks a.pg{font-family:var(--f-ar);font-weight:600;font-size:1.12rem;color:var(--bone);margin-top:10px}
-html[lang="en"] .dlinks a.pg{font-family:var(--f-en)}
-.dlinks a:not(.pg){padding-inline-start:16px;font-size:.98rem;color:rgba(238,233,225,.78)}
-.dlinks a:not(.pg):hover,.dlinks a:not(.pg):focus-visible{padding-inline-start:22px}
-.dlinks a.pg[aria-current="page"]{color:var(--gold-2)}
-/* home: the doors to the other pages */
-.gates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.gate{display:grid;grid-template-columns:1fr;gap:18px;align-content:start;background:var(--paper);border:1px solid var(--rule);padding:clamp(20px,2.2vw,30px);text-decoration:none;position:relative;transition:border-color .25s}
-.gate::before{content:"";position:absolute;top:-1px;inset-inline:-1px;height:4px;background:var(--gold);transform:scaleX(0);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.gate:hover,.gate:focus-visible{border-color:rgba(238,233,225,.38)}
-.gate:hover::before,.gate:focus-visible::before{transform:scaleX(1)}
-.gate b{display:block;font-family:var(--f-ar);font-weight:600;font-size:1.3rem}
-html[lang="en"] .gate b{font-family:var(--f-en)}
-.gate i{display:block;font-style:normal;color:var(--slate);font-size:.98rem;margin-top:6px}
-@media (max-width:1000px){.gates{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.gates{grid-template-columns:1fr}.gate{grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start}}
-/* the band that closes the other pages */
-.s.band{padding-block:clamp(56px,7vw,96px);border-top:1px solid var(--line);text-align:center}
-.band h2{font-size:clamp(1.8rem,3.4vw,2.8rem);margin-bottom:26px}
-.band .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.band .row .ghost{padding:14px 26px;font-size:1.02rem}
 .shead{display:grid;gap:14px;margin-bottom:clamp(32px,4.5vw,54px)}
 .shead h2{font-size:clamp(2rem,3.8vw,3.2rem)}
 .shead p{margin:0;color:var(--mute);max-width:60ch;font-size:1.1rem}
@@ -624,16 +590,6 @@ html[lang="en"] .fgrid h4{font-family:var(--f-en)}
 @media (prefers-reduced-motion:reduce){.rv.pre{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.hero .copy>*{opacity:1;transform:none}}
 </style>
-<script>
-/* The site is one document shown as five pages (see PAGES in the main script). This picks the page for the address the
-   visitor opened before anything is drawn, so the others never flash. Keep the list in step with data-page in the body. */
-(function(){
-  var h = ""; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
-  var of = {process:"how", fin:"how", reveal:"how", ba:"how", trades:"how", sectors:"projects", clients:"projects", projects:"projects", services:"services", quote:"quote"};
-  var v = h.charAt(0) === "/" ? h.slice(1) : of[h];
-  document.documentElement.setAttribute("data-view", {how:1, projects:1, services:1, quote:1}[v] ? v : "home");
-})();
-</script>
 </head>
 <body>
 <!-- splash: the brand while the first picture loads (a concrete frame is drawn floor by floor, then the name) -->
@@ -667,10 +623,10 @@ html[lang="en"] .fgrid h4{font-family:var(--f-en)}
 <header class="nav" id="nav">
   <a class="brand" href="#top" aria-label="JEC | AlJallad Contracting"><img src="assets/logo.webp" alt="" width="44" height="44"><span class="bn"><b><span data-lang="ar">الجلاد للمقاولات</span><span data-lang="en">AlJallad Contracting</span></b><small><span data-lang="ar">JEC | ALJALLAD CONTRACTING</span><span data-lang="en">JEC | BUILDING TRUST. DELIVERING QUALITY.</span></small></span></a>
   <nav aria-label="main">
-    <a href="#top" data-nav="home"><span data-lang="ar">الرئيسية</span><span data-lang="en">Home</span></a>
-    <a href="#/how" data-nav="how"><span data-lang="ar">كيف نبني</span><span data-lang="en">How we build</span></a>
-    <a href="#/projects" data-nav="projects"><span data-lang="ar">المشاريع</span><span data-lang="en">Projects</span></a>
-    <a href="#/services" data-nav="services"><span data-lang="ar">الخدمات</span><span data-lang="en">Services</span></a>
+    <a href="#filmSec"><span data-lang="ar">كيف نبني</span><span data-lang="en">How we build</span></a>
+    <a href="#who"><span data-lang="ar">من نحن</span><span data-lang="en">About</span></a>
+    <a href="#projects"><span data-lang="ar">المشاريع</span><span data-lang="en">Projects</span></a>
+    <a href="#services"><span data-lang="ar">الخدمات</span><span data-lang="en">Services</span></a>
   </nav>
   <a class="ghost fill cta" href="#quote"><span data-lang="ar">اطلب عرض سعر</span><span data-lang="en">Request a quote</span></a>
   <button class="ghost lang" id="langBtn" type="button">EN</button>
@@ -680,21 +636,19 @@ html[lang="en"] .fgrid h4{font-family:var(--f-en)}
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" aria-label="القائمة / Menu" inert>
   <div class="dtop"><a class="brand" href="#top"><img src="assets/logo.webp" alt="" width="44" height="44"><span class="bn"><b><span data-lang="ar">الجلاد للمقاولات</span><span data-lang="en">AlJallad Contracting</span></b><small>JEC | ALJALLAD CONTRACTING</small></span></a><button class="ghost dx" id="drawerClose" type="button" aria-label="Close">×</button></div>
-  <nav class="dlinks" aria-label="pages">
-    <a class="pg" href="#top" data-nav="home"><span data-lang="ar">الرئيسية</span><span data-lang="en">Home</span></a>
-    <a href="#filmSec"><span data-lang="ar">فيلم البناء</span><span data-lang="en">Construction film</span></a>
+  <nav class="dlinks" aria-label="sections">
+    <a href="#top"><span data-lang="ar">الرئيسية</span><span data-lang="en">Home</span></a>
+    <a href="#filmSec"><span data-lang="ar">كيف نبني (فيلم)</span><span data-lang="en">How we build (film)</span></a>
     <a href="#who"><span data-lang="ar">من نحن</span><span data-lang="en">About us</span></a>
-    <a class="pg" href="#/how" data-nav="how"><span data-lang="ar">كيف نبني</span><span data-lang="en">How we build</span></a>
     <a href="#process"><span data-lang="ar">مراحل العمل</span><span data-lang="en">Our process</span></a>
-    <a href="#fin"><span data-lang="ar">فيلم التشطيب الداخلي</span><span data-lang="en">Interior finishing film</span></a>
+    <a href="#fin"><span data-lang="ar">التشطيب الداخلي (فيلم)</span><span data-lang="en">Interior finishing (film)</span></a>
     <a href="#reveal"><span data-lang="ar">ما خلف السقف</span><span data-lang="en">Behind the ceiling</span></a>
     <a href="#ba"><span data-lang="ar">قبل وبعد</span><span data-lang="en">Before and after</span></a>
     <a href="#trades"><span data-lang="ar">أعمال التشطيب والترميم</span><span data-lang="en">Finishing and renovation</span></a>
-    <a class="pg" href="#/projects" data-nav="projects"><span data-lang="ar">المشاريع</span><span data-lang="en">Projects</span></a>
     <a href="#sectors"><span data-lang="ar">القطاعات</span><span data-lang="en">Sectors</span></a>
-    <a href="#projects"><span data-lang="ar">معرض المشاريع</span><span data-lang="en">Project gallery</span></a>
-    <a class="pg" href="#/services" data-nav="services"><span data-lang="ar">الخدمات</span><span data-lang="en">Services</span></a>
-    <a class="pg" href="#/quote" data-nav="quote"><span data-lang="ar">طلب عرض سعر</span><span data-lang="en">Request a quote</span></a>
+    <a href="#projects"><span data-lang="ar">المشاريع</span><span data-lang="en">Projects</span></a>
+    <a href="#services"><span data-lang="ar">الخدمات</span><span data-lang="en">Services</span></a>
+    <a href="#quote"><span data-lang="ar">طلب عرض سعر</span><span data-lang="en">Request a quote</span></a>
   </nav>
   <div class="dfoot">
     <a class="ghost fill" href="#quote"><span data-lang="ar">اطلب عرض سعر</span><span data-lang="en">Request a quote</span></a>
@@ -706,7 +660,7 @@ html[lang="en"] .fgrid h4{font-family:var(--f-en)}
 
 <main id="top">
 <!-- hero: dusk shot of the finished building (Blender render → Higgsfield photoreal pass → Higgsfield video) -->
-<section class="hero" id="hero" data-page="home" aria-label="JEC | AlJallad Contracting">
+<section class="hero" id="hero" aria-label="JEC | AlJallad Contracting">
   <div class="frame"><img class="poster" id="heroPoster" src="media/hero_poster.webp" alt="">
   <video id="heroVid" muted playsinline loop preload="metadata" aria-hidden="true"></video></div>
   <div class="veil"></div>
@@ -727,7 +681,7 @@ html[lang="en"] .fgrid h4{font-family:var(--f-en)}
 </section>
 
 <!-- construction film: every shot starts and ends on a Blender render of the same model; Higgsfield adds realism and motion -->
-<section class="film" id="filmSec" data-page="home" aria-label="Construction film">
+<section class="film" id="filmSec" aria-label="Construction film">
   <div class="stage">
     <div class="frame"><canvas id="film" role="img" aria-label="On a city plot the ground is excavated, foundations are poured, columns and slabs rise floor by floor, the stone facade and glazing are installed, the finished building stands on its street, then the camera walks through the entrance into the lobby"></canvas>
     <div class="vwrap" id="filmV" aria-hidden="true" hidden></div>
@@ -742,7 +696,7 @@ html[lang="en"] .fgrid h4{font-family:var(--f-en)}
 </section>
 
 <!-- company -->
-<section class="s lt who" id="who" data-page="home">
+<section class="s lt who" id="who">
   <div class="in who-g">
     <div>
       <h2 class="disp rv"><span data-lang="ar">شركة مقاولات من عمّان، ننفّذ المشروع من الحفرة الأولى حتى آخر تفصيلة تشطيب.</span><span data-lang="en">An Amman contractor that takes a project from the first dig to the last finishing detail.</span></h2>
@@ -767,21 +721,8 @@ html[lang="en"] .fgrid h4{font-family:var(--f-en)}
   </div>
 </section>
 
-<!-- home: the doors to the other pages -->
-<section class="s mist" id="more" data-page="home" aria-labelledby="moreH">
-  <div class="in">
-    <div class="shead"><h2 class="disp" id="moreH"><span data-lang="ar">تعرّف على عملنا.</span><span data-lang="en">See our work in detail.</span></h2></div>
-    <div class="gates">
-      <a class="gate" href="#/how"><span class="ico"><svg aria-hidden="true"><use href="#i-civil"/></svg></span><span><b><span data-lang="ar">كيف نبني</span><span data-lang="en">How we build</span></b><i><span data-lang="ar">مراحل العمل التسع، فيلم التشطيب، ما خلف السقف، وقبل وبعد.</span><span data-lang="en">The nine structural steps, the finishing film, behind the ceiling, and before and after.</span></i></span></a>
-      <a class="gate" href="#/projects"><span class="ico"><svg aria-hidden="true"><use href="#i-tower"/></svg></span><span><b><span data-lang="ar">المشاريع</span><span data-lang="en">Projects</span></b><i><span data-lang="ar">مشاريع من أرض الواقع، بصورها وتفاصيلها، حسب القطاع.</span><span data-lang="en">Real projects with their photos and details, by sector.</span></i></span></a>
-      <a class="gate" href="#/services"><span class="ico"><svg aria-hidden="true"><use href="#i-tools"/></svg></span><span><b><span data-lang="ar">الخدمات</span><span data-lang="en">Services</span></b><i><span data-lang="ar">من الهندسة المدنية والإنشاءات حتى إدارة المشروع.</span><span data-lang="en">From civil engineering and construction to project management.</span></i></span></a>
-      <a class="gate" href="#/quote"><span class="ico"><svg aria-hidden="true"><use href="#i-plan"/></svg></span><span><b><span data-lang="ar">طلب عرض سعر</span><span data-lang="en">Request a quote</span></b><i><span data-lang="ar">حدّد القطاع ونطاق العمل والمساحة، وأرسل طلبك.</span><span data-lang="en">Choose the sector, scope and area, and send your request.</span></i></span></a>
-    </div>
-  </div>
-</section>
-
 <!-- the company's nine structural steps and its exterior finishing works -->
-<section class="s mist pfirst" id="process" data-page="how">
+<section class="s mist" id="process">
   <div class="in">
     <div class="shead">
       <h2 class="disp"><span data-lang="ar">المبنى، قطعةً قطعة.</span><span data-lang="en">The building, piece by piece.</span></h2>
@@ -798,7 +739,7 @@ html[lang="en"] .fgrid h4{font-family:var(--f-en)}
 </section>
 
 <!-- finishing film: one room, one fixed camera, nine site stages -->
-<section class="pin fin" id="fin" data-page="how" aria-label="From raw structure to finished interior">
+<section class="pin fin" id="fin" aria-label="From raw structure to finished interior">
   <div class="stage">
     <div class="frame"><canvas id="finCv" role="img" aria-label="The same room from one fixed camera: raw concrete, blockwork partitions, services, plaster, suspended ceiling, floor and wall finishes, paint doors and lighting, cleaning, then furniture"></canvas>
     <div class="vwrap" id="finV" aria-hidden="true" hidden></div>
@@ -815,7 +756,7 @@ html[lang="en"] .fgrid h4{font-family:var(--f-en)}
 </section>
 
 <!-- the finished room with the suspended ceiling lifted (Blender model view, same camera) -->
-<section class="pin reveal" id="reveal" data-page="how" aria-label="Hidden systems">
+<section class="pin reveal" id="reveal" aria-label="Hidden systems">
   <div class="stage" id="revStage">
     <div class="frame" id="revFrame">
     <img class="layer" src="renders/p9.webp" alt="Finished, furnished living room">
@@ -835,7 +776,7 @@ html[lang="en"] .fgrid h4{font-family:var(--f-en)}
   </div>
 </section>
 
-<section class="ba" id="ba" data-page="how">
+<section class="ba" id="ba">
   <div class="head">
     <h2 class="disp"><span data-lang="ar">قبل وبعد.</span><span data-lang="en">Before and after.</span></h2>
     <p><span data-lang="ar">اسحب الخط لترى الهيكل الخام والمساحة المكتملة من نفس النقطة.</span><span data-lang="en">Drag the line to compare the raw structure and the finished space from the same point.</span></p>
@@ -850,7 +791,7 @@ html[lang="en"] .fgrid h4{font-family:var(--f-en)}
 </section>
 
 <!-- finishing trades, renovation -->
-<section class="s mist" id="trades" data-page="how">
+<section class="s mist" id="trades">
   <div class="in">
     <div class="shead">
       <h2 class="disp"><span data-lang="ar">تسعة أعمال تشطيب، فريقٌ واحد.</span><span data-lang="en">Nine finishing trades, one team.</span></h2>
@@ -873,7 +814,7 @@ html[lang="en"] .fgrid h4{font-family:var(--f-en)}
 </section>
 
 <!-- sectors -->
-<section class="s alt pfirst" id="sectors" data-page="projects">
+<section class="s alt" id="sectors">
   <div class="in">
     <div class="shead">
       <h2 class="disp"><span data-lang="ar">ثلاثة قطاعات، ومعيار واحد.</span><span data-lang="en">Three sectors, one standard.</span></h2>
@@ -884,12 +825,12 @@ html[lang="en"] .fgrid h4{font-family:var(--f-en)}
 </section>
 
 <!-- the names on the company's real projects (from the projects list, so it follows the gallery) -->
-<section class="clients" id="clients" data-page="projects" aria-labelledby="clientsH">
+<section class="clients" id="clients" aria-labelledby="clientsH">
   <div class="in"><p id="clientsH"><span data-lang="ar">من المشاريع التي عملنا عليها</span><span data-lang="en">Among the projects we have worked on</span></p><ul id="clientList"></ul></div>
 </section>
 
 <!-- real projects -->
-<section class="s alt" id="projects" data-page="projects">
+<section class="s alt" id="projects">
   <div class="in">
     <div class="shead">
       <h2 class="disp"><span data-lang="ar">مشاريع من أرض الواقع.</span><span data-lang="en">Real projects, real sites.</span></h2>
@@ -902,7 +843,7 @@ html[lang="en"] .fgrid h4{font-family:var(--f-en)}
 </section>
 
 <!-- services -->
-<section class="s mist pfirst" id="services" data-page="services">
+<section class="s mist" id="services">
   <div class="in">
     <div class="shead">
       <h2 class="disp"><span data-lang="ar">خدماتنا، من الفكرة حتى التسليم.</span><span data-lang="en">Our services, from concept to completion.</span></h2>
@@ -913,7 +854,7 @@ html[lang="en"] .fgrid h4{font-family:var(--f-en)}
 </section>
 
 <!-- quote -->
-<section class="s alt pfirst" id="quote" data-page="quote">
+<section class="s alt" id="quote">
   <div class="in">
     <div class="shead">
       <h2 class="disp"><span data-lang="ar">حدّد مشروعك وأرسله لنا.</span><span data-lang="en">Scope your project and send it to us.</span></h2>
@@ -967,15 +908,7 @@ html[lang="en"] .fgrid h4{font-family:var(--f-en)}
   </div>
 </section>
 
-<!-- the last band of the "how we build", "projects" and "services" pages -->
-<section class="s alt band" id="cta" data-page="how projects services" aria-labelledby="ctaH">
-  <div class="in">
-    <h2 class="disp" id="ctaH"><span data-lang="ar">مشروعك القادم يبدأ من هنا.</span><span data-lang="en">Your next project starts here.</span></h2>
-    <div class="row"><a class="ghost fill" href="#/quote"><span data-lang="ar">اطلب عرض سعر</span><span data-lang="en">Request a quote</span></a><a class="ghost" href="#top"><span data-lang="ar">العودة إلى الرئيسية</span><span data-lang="en">Back to the home page</span></a></div>
-  </div>
-</section>
-
-<section class="end" id="end" data-page="home">
+<section class="end" id="end">
   <div class="frame"><img class="poster" id="endPoster" src="media/end_poster.webp" alt="">
   <video id="endVid" muted playsinline preload="none" aria-hidden="true"></video></div>
   <div class="veil"></div>
@@ -1177,7 +1110,6 @@ function applyLang(){
   try { localStorage.setItem("jec-lang", lang); } catch(e){}
   renderCaps(); renderSystems(); renderSteps(); hudA(filmA.cur); setReveal(revP); stIdx = -1; hudI(filmI.cur);
   renderCompany();
-  try { setTitle(); } catch (e){}        /* the first call runs before the pages are set up */
 }
 $("#langBtn").addEventListener("click", () => { lang = lang === "ar" ? "en" : "ar"; applyLang(); });
 
@@ -1811,7 +1743,7 @@ $("#sectorCards").addEventListener("click", e => { const a = e.target.closest("[
 function renderTrades(){
   $("#tradeGrid").innerHTML = TRADES.map(t => `<div class="trade"><span class="ico">${icon(t.ic)}</span><div><h3>${L({ar:t.ar,en:t.en})}</h3><p>${L({ar:t.dAr,en:t.dEn})}</p></div></div>`).join("");
 }
-$("#renoQuote").addEventListener("click", () => { est.scope = new Set(["reno"]); renderEst(); go("#quote"); });
+$("#renoQuote").addEventListener("click", () => { est.scope = new Set(["reno"]); renderEst(); $("#quote").scrollIntoView({behavior: reduce?"auto":"smooth"}); });
 function renderServices(){
   $("#svcList").innerHTML = SERVICES.map(s => `<article class="svc"><span class="ico">${icon(s.ic)}</span><h3>${L({ar:s.ar,en:s.en})}</h3><p>${L({ar:s.dAr,en:s.dEn})}</p><ul>${s.li.map(x=>`<li>${lang==="ar"?x[0]:x[1]}</li>`).join("")}</ul></article>`).join("");
 }
@@ -1844,7 +1776,7 @@ $("#grid").addEventListener("click", e => {
   $("#lbInfo").innerHTML = `<span class="kick">${catName}${p.st==="live"?(lang==="ar"?" · قيد التنفيذ":" · In progress"):""}</span><h3 class="disp" id="lbTitle">${escH(L({ar:p.ar,en:p.en}))}</h3><p>${escH(L({ar:p.dAr,en:p.dEn}))}</p><div class="chips">${((lang==="ar"?p.tAr:p.tEn)||[]).map(t=>`<span>${escH(t)}</span>`).join("")}</div>
     ${url ? `<a class="ghost" href="${escH(url)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>${p.type==="reel"?(lang==="ar"?"شاهد الريل على إنستغرام":"Watch the reel on Instagram"):(lang==="ar"?"افتح المنشور على إنستغرام":"Open the post on Instagram")}</a>` : ""}
     <button class="ghost fill" type="button" id="lbQuote">${lang==="ar"?"أريد مشروعًا مشابهًا":"I want a similar project"}</button>`;
-  $("#lbQuote").onclick = () => { est.cat = p.cat; est.sub = 0; if (p.reno) est.scope = new Set(["reno"]); renderEst(); lb.close(); go("#quote"); };
+  $("#lbQuote").onclick = () => { est.cat = p.cat; est.sub = 0; if (p.reno) est.scope = new Set(["reno"]); renderEst(); lb.close(); $("#quote").scrollIntoView({behavior: reduce?"auto":"smooth"}); };
   lb.showModal();
 });
 $("#lbClose").addEventListener("click", () => lb.close());
@@ -2037,13 +1969,10 @@ function renderLegal(){
   box.classList.add("open"); box.scrollTop = 0; document.body.style.overflow = "hidden";
 }
 let backTo = "top";
-addEventListener("hashchange", () => { renderLegal(); setTitle(); });
+addEventListener("hashchange", () => { const h = location.hash.slice(1); if (!LEGAL[h] || !LEGAL[h].s){ document.title = "JEC | AlJallad Contracting"; } renderLegal(); });
 document.addEventListener("click", e => { const a = e.target.closest('a[href="#privacy"],a[href="#terms"]'); if (a) backTo = a.closest("#quote") ? "quote" : "top"; });
-/* opened from a link on the site: back to the page and the place the visitor was at; opened by its own address: to the site */
-let fromSite = false;
-const closeLegal = () => { if (fromSite){ fromSite = false; history.back(); } else location.hash = backTo; };
-$("#legalClose").addEventListener("click", closeLegal);
-addEventListener("keydown", e => { if (e.key === "Escape" && $("#legal").classList.contains("open")) closeLegal(); });
+$("#legalClose").addEventListener("click", () => { location.hash = backTo; });
+addEventListener("keydown", e => { if (e.key === "Escape" && $("#legal").classList.contains("open")) location.hash = backTo; });
 
 
 
@@ -2082,76 +2011,10 @@ if (window.gsap && window.ScrollTrigger){
      coming up under the hero (class st = this wiring is on; without it the link simply stays visible) */
   const fsec = $("#filmSec"), held = s => fsec.classList.toggle("in", s.isActive);
   fsec.classList.add("st");
-  /* a section of a page that is not on screen has no size, and its trigger reports nonsense: leave its film where it is */
-  const drawn = el => el.offsetParent !== null, fin = $("#fin"), rvl = $("#reveal");
-  ScrollTrigger.create({trigger:"#filmSec", start:"top top", end:"bottom bottom", onUpdate: s => { if (drawn(fsec)) filmA.target = s.progress; }, onToggle: held, onRefresh: held});
-  ScrollTrigger.create({trigger:"#fin", start:"top top", end:"bottom bottom", onUpdate: s => { if (drawn(fin)) filmI.target = s.progress; }});
-  ScrollTrigger.create({trigger:"#reveal", start:"top top", end:"bottom bottom", scrub: true, onUpdate: s => { if (drawn(rvl)) setReveal(s.progress); }});
+  ScrollTrigger.create({trigger:"#filmSec", start:"top top", end:"bottom bottom", onUpdate: s => { filmA.target = s.progress; }, onToggle: held, onRefresh: held});
+  ScrollTrigger.create({trigger:"#fin", start:"top top", end:"bottom bottom", onUpdate: s => { filmI.target = s.progress; }});
+  ScrollTrigger.create({trigger:"#reveal", start:"top top", end:"bottom bottom", scrub: true, onUpdate: s => setReveal(s.progress)});
 }
-
-/* =========================  PAGES  ========================= */
-/* Jafar, 2026-11-29: "the site is long and built as one page; make the lower ones separate pages". It is still one
-   document, shown as five pages: every section carries data-page, <html data-view> names the page on screen, and the CSS
-   leaves the sections of the others undrawn (the script in <head> sets the first one before anything is drawn).
-   An address like "#/projects" opens a page at its top; a section's address ("#sectors", "#quote") opens the page that
-   holds it and goes to it. One document, so the films are not fetched again and the estimator's choices and the language
-   stay while the visitor moves between pages; the back button returns to the place the visitor left. */
-const PAGES = { home: {ar:"الرئيسية", en:"Home"}, how: {ar:"كيف نبني", en:"How we build"}, projects: {ar:"المشاريع", en:"Projects"}, services: {ar:"الخدمات", en:"Services"}, quote: {ar:"طلب عرض سعر", en:"Request a quote"} };
-let view = document.documentElement.dataset.view || "home", routed = null;
-const pageOf = el => { const sec = el && el.closest("main > section[data-page]"); return sec ? sec.dataset.page.split(" ")[0] : null; };
-function setTitle(){
-  const h = location.hash.slice(1); if (LEGAL[h] && LEGAL[h].s) return;
-  document.title = view === "home" ? "JEC | AlJallad Contracting" : L(PAGES[view]) + " | JEC";
-}
-function show(v){
-  const changed = v !== view || document.documentElement.dataset.view !== v;
-  view = v; document.documentElement.dataset.view = v;
-  document.querySelectorAll("[data-nav]").forEach(a => { if (a.dataset.nav === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-  setTitle();
-  if (changed){
-    /* sections that were not drawn had no size: the canvases and the pinned films measure again now */
-    dispatchEvent(new Event("resize"));
-    if (window.ScrollTrigger) ScrollTrigger.refresh();
-  }
-  return changed;
-}
-/* y: the place to return to (back button). first: the page has just opened, and the browser places the scroll itself */
-function route(y, first){
-  let h = ""; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e){}
-  routed = location.hash;
-  if (LEGAL[h] && LEGAL[h].s) return;                      /* privacy and terms open over the page that is showing */
-  let v = "home", el = null;
-  if (h.charAt(0) === "/") v = PAGES[h.slice(1)] ? h.slice(1) : "home";
-  else if (h && h !== "top"){ el = document.getElementById(h); v = pageOf(el) || (el ? view : "home"); }
-  const changed = show(v);
-  if (first) return;
-  $("#nav").classList.remove("hide");
-  if (typeof y === "number") scrollTo(0, y);
-  else if (el) el.scrollIntoView();
-  else scrollTo(0, 0);
-  if (changed && typeof y !== "number"){                    /* a new page: tell a keyboard or a screen reader where it starts */
-    const hd = document.querySelector(`main > section[data-page~="${v}"] h1, main > section[data-page~="${v}"] h2`);
-    if (hd){ hd.tabIndex = -1; hd.focus({preventScroll: true}); }
-  }
-}
-/* go to an address inside the site: the place left is remembered on its history entry, for the back button */
-function go(hash){
-  try { history.replaceState({ y: scrollY }, ""); } catch (e){}
-  if (location.hash !== hash){
-    try { history.pushState(null, "", hash); } catch (e){ location.hash = hash; return; }    /* a page opened from a file */
-  }
-  route(); renderLegal();
-}
-document.addEventListener("click", e => {
-  const a = e.target.closest('a[href^="#"]');
-  if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-  const h = a.getAttribute("href");
-  if (h === "#privacy" || h === "#terms"){ try { history.replaceState({ y: scrollY }, ""); } catch (er){} fromSite = true; return; }
-  e.preventDefault(); go(h);
-});
-addEventListener("popstate", e => route(e.state && typeof e.state.y === "number" ? e.state.y : undefined));
-addEventListener("hashchange", () => { if (location.hash !== routed) route(); });
-route(undefined, true);
 applyLang();
 </script>
 </body>

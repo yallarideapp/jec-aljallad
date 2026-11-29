@@ -30,7 +30,7 @@ npm run dev            # same setup as Cloudflare → http://localhost:8787
 ## What is where
 | Path | Contents |
 |---|---|
-| `Source/` | The site: `index.html` (one file, shown as five pages), film clips `v/` `vi/`, phone frames `tiles/`, `media/`, `renders/`, `real/`, `assets/`; shared data and API client `shared/`; admin panel `admin/`; the server `worker/`; Cloudflare setup (`wrangler.jsonc`, `_headers`, `tools/build-dist.mjs`); tests `tests/` |
+| `Source/` | The site: `index.html` (one file), film clips `v/` `vi/`, phone frames `tiles/`, `media/`, `renders/`, `real/`, `assets/`; shared data and API client `shared/`; admin panel `admin/`; the server `worker/`; Cloudflare setup (`wrangler.jsonc`, `_headers`, `tools/build-dist.mjs`); tests `tests/` |
 | `Cloudflare-guide.md` | Connecting this repo to Cloudflare (Arabic) |
 | `Documents/` | Sources of every fact and image, photoreal stills |
 | `Production/` | Blender scripts and the pipeline that turns the AI clips into the site's film |

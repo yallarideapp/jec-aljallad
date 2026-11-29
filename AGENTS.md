@@ -18,36 +18,24 @@ the behaviours to keep, open requests, and the change log shared by Claude and C
 
 ## Layout
 - `Source/` — the only place website code is edited. Static site, no framework (`npm run build` only copies files for Cloudflare):
-  `index.html` (HTML, CSS and JS in one file, shown as five pages; GSAP 3.12.5 + ScrollTrigger from cdnjs; Google Fonts),
+  `index.html` (HTML, CSS and JS in one file; GSAP 3.12.5 + ScrollTrigger from cdnjs; Google Fonts),
   media in `v/` (exterior film clips), `vi/` (interior film clips), `tiles/` (phone frames), `media/` (hero and end videos),
   `renders/` (before/after, "behind the ceiling", the process still), `real/` (photos of the 14 real JEC projects),
   `assets/` (company logo, sector images).
-- Five pages in one document (Jafar, 2026-11-29: "the site is long and built as one page; make the lower ones separate
-  pages"; he chose this split). `index.html` is still the only file; every `main > section` carries `data-page`, `<html
-  data-view>` names the page on screen, and the CSS leaves the sections of the others undrawn. The sections keep the first
-  version's order (he asked for it back the same day; do not reorder them unless he asks):
-  - home: hero (headline, two buttons, a strip of the four scopes) → construction film → who we are (`#who`: statement,
-    three points, a card of figures counted from the page's own data) → doors to the other pages (`#more`, `.gate`) → end.
-  - how we build (`#/how`): process (9 numbered structural steps beside the picture, then the exterior finishing works) →
-    finishing film → behind the ceiling → before/after → finishing trades + renovation.
-  - projects (`#/projects`): sectors → names of the real projects (`#clients`, from `brand` in `PROJECTS`, hidden when
-    there are none) → real projects (filters, lightbox).
-  - services (`#/services`): five cards. quote (`#/quote`): three steps, then the estimator (send to the company or
-    WhatsApp, consent).
-  The how, projects and services pages end with one band (`#cta`, `data-page="how projects services"`); the footer (four
-  columns) is on every page. `#privacy` and `#terms` open the legal overlay over the page that is showing.
-  How it works (`PAGES` near the end of the script, and the small script in `<head>` that picks the first page before
-  anything is drawn; keep its list in step with `data-page`): an address like `#/projects` opens a page at its top; a
-  section's address (`#sectors`, `#quote`) opens the page that holds it and goes to it, so every old link still works.
-  Links are followed by `go()` (remembers the place left on its history entry, then `route()`); the back button returns to
-  that place; closing the legal overlay goes back to where it was opened. Changing page fires `resize` and
-  `ScrollTrigger.refresh()` because undrawn sections have no size, and a film follows the scroll only while its section
-  is drawn. Without the script all sections show as one long page. One document on purpose: the films are not fetched
-  again, and the estimator's choices and the language stay, when the visitor changes page. To move a section to another
-  page change its `data-page` (and the list in `<head>`); the first section of a page takes `.pfirst`.
+- One page, in the first version's order (Jafar, 2026-11-29: "bring back the old order, the colours were nicer too"; for a
+  day the company's facts came before the films, and he found the old order easier to follow): hero (headline, two buttons,
+  a strip of the four scopes) → construction film → who we are (`#who`: statement, three points, a card of figures counted
+  from the page's own data) → process (9 numbered structural steps beside the picture, then the exterior finishing works) →
+  finishing film → behind the ceiling → before/after → finishing trades + renovation → sectors → names of the real projects
+  (`#clients`, taken from `brand` in `PROJECTS`, hidden when there are none) → real projects (filters, lightbox) → services
+  (`#services`, five cards) → quote (three steps, then the estimator: send to the company or WhatsApp, consent) → end →
+  footer (four columns). `#privacy` and `#terms` open the legal overlay. Do not reorder the page again unless he asks.
+  It stays one page: on 2026-11-29 the lower sections were put on four separate pages at his request, and the same
+  evening he asked for it back because the second film and before/after were no longer on the home page ("put it back as
+  it was, where is the second scroll video and before/after"). Do not split it into pages again unless he asks.
   Each film has a "skip the film" link (`.skip`) to the section after it; the first film's link shows only while the film
-  holds the screen (`.film.st.in`), so it does not appear under the hero. The top bar lists the pages and marks the open
-  one (`data-nav`, `aria-current`); the side menu lists the pages with their sections under them.
+  holds the screen (`.film.st.in`), so it does not appear under the hero. The side menu and the top bar list the sections
+  in the page's order.
 - Look: the first version's colours with the 28 Nov components. Colours (back since 2026-11-29; the navy, gold and white
   of 28 Nov lasted a day): near-black `--ink` #0B0B0C, charcoal `--char` #141415 and `--char-2` #1C1C1E, bone text `--bone`
   #EEE9E1, champagne gold `--gold` #CDB27E / `--gold-2` #E3CDA0. Every section is dark and the two tones take turns:
@@ -135,9 +123,8 @@ the behaviours to keep, open requests, and the change log shared by Claude and C
    more than 20 requests arrived in the last hour. A nightly cron (`triggers` in wrangler.jsonc) deletes hashes older than two days.
    `TEST_PUSH_LOOPBACK` and `TEST_FAKE_BASE` exist only for the tests; never set them on Cloudflare. Run both test scripts after
    changing the server, the form or the panel. Secrets are typed by Jafar in the Cloudflare dashboard, never in the repo or a chat.
-6. Keep: the side menu (`#menuBtn` floats at the top corner and stays visible while the bar hides; `#drawer` lists every page
-   with its sections, the quote button, Instagram, language, the legal links and the admin panel link; Escape, the backdrop
-   and any link close it).
+6. Keep: the side menu (`#menuBtn` floats at the top corner and stays visible while the bar hides; `#drawer` lists every section,
+   the quote button, Instagram, language, the legal links and the admin panel link; Escape, the backdrop and any link close it).
    Arabic RTL by default with the AR/EN toggle (localStorage key `jec-lang`, wrapped in try/catch; the old key `jec-poc-lang` is only read),
    `prefers-reduced-motion` handling, the slim nav that hides on scroll down, the quote estimator and the Instagram DM link.
 7. Film player: desktop `VScrub` seeks H.264 clips frame by frame; every touch device (phones, iPad, any width) and screens ≤820 px
