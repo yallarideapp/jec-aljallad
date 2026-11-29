@@ -4,7 +4,7 @@ Browsers keep the film's files under their address. The page adds a stamp to eac
 fetched again at once; an unchanged file keeps its stamp, so a returning visitor's browser does not download it again.
 Most files carry the page's base stamp `MV`; `FV` in Source/index.html lists the files whose stamp differs from it.
 
-Run after changing any file in Source/v, Source/vi, Source/tiles/m, Source/tiles/im or Source/assets/tiles-worker.js:
+Run after changing any file in Source/v, Source/vi, Source/tiles (m, im and the soft sheets ms, ims) or Source/assets/tiles-worker.js:
     python3 Production/higgsfield/stamps.py
 It compares every file with stamps.json (next to this script), gives each changed or new file today's next stamp
 (for example 20261123-1), and writes FV. `--init STAMP` records the files as they are now under STAMP (done once)."""
@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.normpath(os.path.join(HERE, '..', '..', 'Source'))
 STATE = os.path.join(HERE, 'stamps.json')
 PAGE = os.path.join(SRC, 'index.html')
-DIRS = ['v', 'vi', 'tiles/m', 'tiles/im']
+DIRS = ['v', 'vi', 'tiles/m', 'tiles/im', 'tiles/ms', 'tiles/ims']
 EXTRA = ['assets/tiles-worker.js']
 
 

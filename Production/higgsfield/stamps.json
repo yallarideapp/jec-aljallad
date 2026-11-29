@@ -2,8 +2,8 @@
 "base": "20261122-2",
 "files": {
 "assets/tiles-worker.js": {
-"sha": "db4b1a5589aa5f06",
-"v": "20261128-1"
+"sha": "a2003339d816ad70",
+"v": "20261129-1"
 },
 "tiles/im/t001.webp": {
 "sha": "365bff35eb8205cd",
@@ -228,6 +228,26 @@
 "tiles/im/t056.webp": {
 "sha": "6660897c3223641e",
 "v": "20261122-2"
+},
+"tiles/ims/s001.webp": {
+"sha": "1f3de8e7616a1509",
+"v": "20261129-1"
+},
+"tiles/ims/s002.webp": {
+"sha": "293febf1cefc0c6d",
+"v": "20261129-1"
+},
+"tiles/ims/s003.webp": {
+"sha": "3de134c93451970a",
+"v": "20261129-1"
+},
+"tiles/ims/s004.webp": {
+"sha": "f5f085e2c6be1e07",
+"v": "20261129-1"
+},
+"tiles/ims/s005.webp": {
+"sha": "8686d20556f90206",
+"v": "20261129-1"
 },
 "tiles/m/t001.webp": {
 "sha": "31c1b97155e6ba34",
@@ -580,6 +600,34 @@
 "tiles/m/t088.webp": {
 "sha": "7dcc6d82439fb703",
 "v": "20261122-2"
+},
+"tiles/ms/s001.webp": {
+"sha": "882a648ebc043653",
+"v": "20261129-1"
+},
+"tiles/ms/s002.webp": {
+"sha": "059ee26fd4ef0875",
+"v": "20261129-1"
+},
+"tiles/ms/s003.webp": {
+"sha": "5b974541d7a2302f",
+"v": "20261129-1"
+},
+"tiles/ms/s004.webp": {
+"sha": "e9dcbcb13de006e4",
+"v": "20261129-1"
+},
+"tiles/ms/s005.webp": {
+"sha": "84eb5afe0486f981",
+"v": "20261129-1"
+},
+"tiles/ms/s006.webp": {
+"sha": "20181accda8e21f0",
+"v": "20261129-1"
+},
+"tiles/ms/s007.webp": {
+"sha": "d62b55d0972bb699",
+"v": "20261129-1"
 },
 "v/a01a.mp4": {
 "sha": "bb0aa4dacf404425",

@@ -134,8 +134,20 @@ the behaviours to keep, open requests, and the change log shared by Claude and C
    downloads and the other waits (`VScrub.all`, `near`, `waits()`; a download under half done on the far film is dropped when
    the near one still misses clips), and the finishing film starts loading in the background once the page is open instead of
    on arrival. On phones the tiles of the film on screen come first (`Scrub.line()` tells the other film's worker to hold its
-   background fetch), a film goes live at once (window tiles first, anchors after), and the finishing film starts loading when
-   the construction film has all its tiles (`onFull`) or when it comes within two screens.
+   background fetch), and a film goes live at once (window tiles first, anchors after).
+   Soft sheets on phones (Jafar, 2026-11-29, with the construction film back under the hero: "the scroll video still hangs").
+   A phone's film weighs 21 MB (finishing film 9 MB) in tiles of about 250 KB; on a line of 10 Mbit/s or less a viewer who
+   scrolls in at once outruns them, and the film stood on the nearest frame it had (measured: stops of 1–2 s at 10 Mbit/s, the
+   whole film stuck at 5 Mbit/s). `tiles/ms` and `tiles/ims` hold a small picture (384×216) of every other frame, 25 to a
+   sheet: 7 files, 1.7 MB, for the construction film and 5 files, 0.7 MB, for the finishing film (`Production/higgsfield/soft.py`,
+   made from the tiles; `SOFT` in the page has the same numbers). The worker fetches them right after the tile on screen and
+   keeps them compressed; the page decodes only the sheet under the viewer and the next one (`sask`) and draws a soft frame
+   wherever the full one is missing (`draw`, `lay`: 2 full, 1 soft, 0 nearest). While the viewer is scrolling, the full frame
+   shows only if the next tile is in too, so sharp and soft pictures do not take turns. The loading notice still shows while
+   the frame on screen is soft. The finishing film starts quietly as soon as the first film's soft sheets are in
+   (`onSoft` → `start(null, true)`): it fetches only its own soft sheets, and its tiles follow when the first film is
+   complete (`full`, `Scrub.line`) or the viewer gets near. Phones only: a computer's stand-in does not use them.
+   Do not remove the soft sheets or fetch them later than the first tile; after changing phone tiles run `soft.py`, then `stamps.py`.
    `ScrollTrigger.config({ignoreMobileResize:true})` stops the iPhone address bar from re-measuring the pinned sections.
    The `FILM` constant in index.html holds clip names, frame counts and stage boundaries. Change it together with the media.
    Every film file's address carries a version stamp (`?v=...`), so a changed file is fetched again at once while an unchanged one

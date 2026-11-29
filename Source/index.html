@@ -983,7 +983,7 @@ const FILM = /*FILM*/{ Ad:{ total: 1068, seg:[150,300,390,480,498,648,738,828,97
    the others keep theirs, so a returning visitor does not download the whole film again after an update.
    Production/higgsfield/stamps.py keeps FV up to date: run it after changing any file in v/, vi/, tiles/ or the tiles worker. */
 const MV = "?v=20261122-2";
-const FV = /*FV*/{"assets/tiles-worker.js":"20261128-1"}/*FV*/;
+const FV = /*FV*/{"assets/tiles-worker.js":"20261129-1","tiles/ims/s001.webp":"20261129-1","tiles/ims/s002.webp":"20261129-1","tiles/ims/s003.webp":"20261129-1","tiles/ims/s004.webp":"20261129-1","tiles/ims/s005.webp":"20261129-1","tiles/ms/s001.webp":"20261129-1","tiles/ms/s002.webp":"20261129-1","tiles/ms/s003.webp":"20261129-1","tiles/ms/s004.webp":"20261129-1","tiles/ms/s005.webp":"20261129-1","tiles/ms/s006.webp":"20261129-1","tiles/ms/s007.webp":"20261129-1"}/*FV*/;
 const ver = p => (FV[p] ? "?v=" + FV[p] : MV);
 const FA = lite ? FILM.Am : FILM.Ad, FI = lite ? FILM.Im : FILM.Id, U = lite ? 1 : 3;
 const S = FA.seg, segA = i => (i ? S[i-1] + 1 : 1), segB = i => S[i];
@@ -1194,6 +1194,10 @@ class Scrub {
        and only while the film is near the screen */
     this.anchors = new Set(); for (let k = 1; k <= this.nT; k += (o.step || 10)) this.anchors.add(k); if (o.ends !== false) this.anchors.add(this.nT);
     this.win = o.win || 8; this.back = o.back || 3; this.all = o.all !== false; this.driven = !!o.driven; this.shown = !this.driven;
+    /* soft sheets (phones): a small picture of every other frame of the whole film in a few files (about 2 MB), fetched
+       first. Where the full frame is not in yet the soft one is drawn, so the film moves on a slow line instead of standing
+       on the nearest frame it has (Jafar, 2026-11-29: "the scroll video still hangs"). Made by Production/higgsfield/soft.py */
+    if (o.soft){ const count = Math.ceil(total / SOFT.step); this.sf = { dir: o.soft, count, n: Math.ceil(count / SOFT.per), ims: {} }; }
     if (!this.driven) Scrub.all.push(this);
     addEventListener("resize", () => { this.size(); if (this.w) this.w.postMessage({ tw: this.tw() }); });
     /* the film glides to the scroll position with the same feel at 60 or 120 frames a second, and keeps pace when a frame is dropped */
@@ -1216,7 +1220,28 @@ class Scrub {
     this.dead = true; this.live = false; if (this.io) this.io.disconnect();
     if (this.w){ this.w.terminate(); this.w = null; }
     for (const k of Object.keys(this.ims).map(Number)) this.drop(k);
+    this.sfree();
   }
+  /* soft frame number n (0-based) → where it sits on its sheet, when that sheet is decoded */
+  sfr(n){
+    const q = this.sf; if (!q) return null; n = Math.max(0, Math.min(q.count - 1, n));
+    const im = q.ims[Math.floor(n / SOFT.per) + 1]; if (!im) return null;
+    const j = n % SOFT.per, w = im.width / SOFT.cols, h = im.height / (SOFT.per / SOFT.cols);
+    return { im, sx: (j % SOFT.cols) * w, sy: Math.floor(j / SOFT.cols) * h, sw: w, sh: h };
+  }
+  /* only the sheet under the viewer and the next one in the scroll direction stay decoded (8 MB each); the worker keeps
+     them all compressed */
+  sask(){
+    const q = this.sf; if (!q || !this.w) return;
+    if (!this.live) return this.sfree();
+    const kc = Math.floor(Math.min(q.count - 1, Math.round((this.cur - 1) / SOFT.step)) / SOFT.per) + 1;
+    const want = [kc, kc + this.way].filter(k => k >= 1 && k <= q.n);
+    for (const k of Object.keys(q.ims).map(Number)) if (!want.includes(k)){ q.ims[k].close(); delete q.ims[k]; }
+    q.want = want;
+    const need = want.filter(k => !q.ims[k]);
+    if (need.length && need.join() !== q.asked){ q.asked = need.join(); this.w.postMessage({ sneed: need, scur: kc }); }
+  }
+  sfree(){ const q = this.sf; if (!q) return; for (const k of Object.keys(q.ims).map(Number)){ q.ims[k].close(); delete q.ims[k]; } q.want = []; q.asked = ""; }
   tileOf(i){ const n = i - 1; return { k: Math.floor(n / 4) + 1, j: n % 4 }; }
   /* decoded tiles are ImageBitmaps from the worker (possibly scaled down to the canvas) or, without a worker, images */
   put(k, im){
@@ -1251,7 +1276,7 @@ class Scrub {
     else for (let d = 1; d <= this.win; d++){ out.push(kc + f * d); if (d <= this.back) out.push(kc - f * d); }
     return out.filter(k => k >= 1 && k <= this.nT);
   }
-  trim(){ for (const k of Object.keys(this.ims).map(Number)) if (!this.keep(k)) this.drop(k); }
+  trim(){ for (const k of Object.keys(this.ims).map(Number)) if (!this.keep(k)) this.drop(k); if (!this.live) this.sfree(); }
   /* tile width wanted from the worker: two frames side by side at the canvas' pixel width, never above the original 1920 */
   tw(){ const w = Math.round(this.cv.clientWidth * Math.min(devicePixelRatio || 1, 2)); return Math.max(640, Math.min(1920, 2 * w)); }
   worker(){
@@ -1269,11 +1294,24 @@ class Scrub {
       };
       const qs = {}, pre = `tiles/${this.dir}/t`;
       for (const p in FV) if (p.startsWith(pre)) qs[+p.slice(pre.length, -5)] = "?v=" + FV[p];
-      w.postMessage({ init: { base: new URL(`tiles/${this.dir}/`, location.href).href, q: MV, qs, all: this.all, n: this.nT, tw: this.tw() } });
+      let soft = null;
+      if (this.sf){
+        const sq = {}, sp = `tiles/${this.sf.dir}/s`;
+        for (const p in FV) if (p.startsWith(sp)) sq[+p.slice(sp.length, -5)] = "?v=" + FV[p];
+        soft = { base: new URL(`tiles/${this.sf.dir}/`, location.href).href, q: MV, qs: sq, n: this.sf.n };
+      }
+      w.postMessage({ init: { base: new URL(`tiles/${this.dir}/`, location.href).href, q: MV, qs, all: this.all, n: this.nT, tw: this.tw(), soft } });
     });
   }
   got(m){
-    if (m.full){ if (this.onFull) this.onFull(); return; }           /* every tile of this film is in */
+    if (m.full){ this.full = true; Scrub.line(); if (this.onFull) this.onFull(); return; }   /* every tile of this film is in */
+    if (m.soft){ if (this.onSoft) this.onSoft(); return; }             /* every soft sheet of this film is in */
+    if (m.sk){
+      const q = this.sf; if (q) q.asked = "";
+      if (m.bm){ if (this.dead || !q || q.ims[m.sk] || !(q.want || []).includes(m.sk)) m.bm.close(); else { q.ims[m.sk] = m.bm; this.key = ""; this.draw(); } }
+      if (this.onGot) this.onGot();
+      return;
+    }
     this.pend.delete(m.k);
     if (m.bm){ if (this.dead || this.ims[m.k] || !this.keep(m.k)) m.bm.close(); else this.put(m.k, m.bm); }
     const i = this.anch ? this.anch.indexOf(m.k) : -1;                /* an anchor is asked for once, whether it came or failed */
@@ -1318,22 +1356,26 @@ class Scrub {
      after them: on a slow line the film used to stand on its few anchor frames until all of them were in, even when the
      frames under the viewer could have been there. The film opens (`onFirst(2)`) as soon as a frame near the viewer is in.
      Without a worker: anchors first as before, then the window follows the scroll. */
-  async start(onFirst){
+  async start(onFirst, quiet){
     if (this.started) return; this.started = true;
     const first = [...this.anchors]; let n = 0, open = false;
     const tick = () => { n++; if (onFirst && !open) onFirst(Math.min(1, n / first.length)); };
     const opened = () => { if (open) return; open = true; this.onGot = null; this.size(); if (onFirst) onFirst(2); if (this.onLoad) this.onLoad(1); };
     const watch = () => {
       if (this.dead) return;
-      this.io = new IntersectionObserver(es => es.forEach(e => { if (this.dead) return; this.live = e.isIntersecting; Scrub.line(); if (this.live) this.request(); else this.trim(); }), {rootMargin: "100% 0px"});
+      this.io = new IntersectionObserver(es => es.forEach(e => { if (this.dead) return; this.live = e.isIntersecting; Scrub.line(); if (this.live){ this.request(); this.sask(); } else this.trim(); }), {rootMargin: "100% 0px"});
       this.io.observe(this.cv.closest("section"));
     };
     if (await this.worker()){
       if (this.dead) return;
       this.anch = first.slice();
       this.onAnchor = () => { tick(); if (!this.anch.length){ this.onAnchor = null; opened(); } };
-      this.onGot = () => { if (this.has(this.cur, 4, 1, this.total)) opened(); };
-      this.size(); this.live = true; this.request(); watch();
+      this.onGot = () => { if (this.has(this.cur, 4, 1, this.total) || this.sfr(Math.round((this.cur - 1) / SOFT.step))) opened(); };
+      this.size();
+      /* quiet: started early, while another film is being watched, only so that its soft sheets come in; its tiles wait
+         until the viewer gets near it (the observer) or the other film is complete (`Scrub.line`) */
+      if (quiet){ Scrub.line(); this.w.postMessage({ kick: true }); watch(); return; }
+      this.live = true; this.request(); this.sask(); watch();
       return;
     }
     await Promise.all(first.map(k => this.loadTile(k).then(tick)));
@@ -1348,7 +1390,25 @@ class Scrub {
     if (this.driven && !this.shown) return;
     if (this.note) this.note(this.live && !this.frames[Math.round(this.pos)], null);
     const a = Math.floor(this.pos), t = reduce ? 0 : Math.round((this.pos - a) * 16) / 16;
+    if (this.sf){
+      /* the full frame when it is in. While the viewer is scrolling it also needs the next tile to be in: sharp and soft
+         pictures taking turns every few frames look worse than a soft one that moves evenly */
+      const moving = this.spd >= 1 && performance.now() - (this.tc || 0) < 600;
+      const run = this.frames[a] && (!moving || this.frames[Math.max(1, Math.min(this.total, a + 4 * this.way))]);
+      if (!run){
+        const u = (this.pos - 1) / SOFT.step, n = Math.floor(u), st = reduce ? 0 : Math.round((u - n) * 8) / 8;
+        const SA = this.sfr(n), SB = st > 0 && n + 1 < this.sf.count ? this.sfr(n + 1) : null;
+        if (SA){
+          this.lay = 1;
+          const key = "s" + n + ":" + (SB ? st : 0); if (key === this.key) return; this.key = key;
+          this.cx.globalAlpha = 1; this.blit(SA);
+          if (SB){ this.cx.globalAlpha = st; this.blit(SB); this.cx.globalAlpha = 1; }
+          return;
+        }
+      }
+    }
     const A = this.frames[a] || this.near(a), B = t > 0 ? this.frames[a + 1] : null; if (!A) return;
+    this.lay = this.frames[a] ? 2 : 0;          /* 2 the full frame, 1 a soft frame, 0 the nearest frame in memory */
     const key = a + ":" + (B ? t : 0) + ":" + (this.frames[a] ? 1 : 0); if (key === this.key) return; this.key = key;
     this.cx.globalAlpha = 1; this.blit(A);
     if (B && this.frames[a]){ this.cx.globalAlpha = t; this.blit(B); this.cx.globalAlpha = 1; }
@@ -1361,7 +1421,7 @@ class Scrub {
     if (this.tileOf(was).k !== this.tileOf(this.cur).k){
       const now = performance.now(), dt = Math.max(30, now - (this.tc || 0)), n = Math.abs(this.tileOf(this.cur).k - this.tileOf(was).k);
       this.spd = now - (this.tc || 0) > 600 ? n * 1000 / dt : 0.6 * (this.spd || 0) + 0.4 * n * 1000 / dt; this.tc = now;   /* tiles a second */
-      if (this.live){ this.trim(); this.request(); }
+      if (this.live){ this.trim(); this.request(); this.sask(); }
       if (this.driven){                                                   /* stopped: the tile on screen first */
         const rest = () => { if (this.atRest && !this.atRest()){ this.rt = setTimeout(rest, 150); return; } this.spd = 0; this.request(true); };
         clearTimeout(this.rt); this.rt = setTimeout(rest, 400);
@@ -1373,7 +1433,9 @@ class Scrub {
 /* phones: while one film is near the screen, the other film's worker stops fetching its remaining tiles in the background,
    so the film being watched has the connection */
 Scrub.all = [];
-Scrub.line = () => { for (const f of Scrub.all) if (f.w) f.w.postMessage({ hold: !f.live && Scrub.all.some(o => o !== f && o.live) }); };
+Scrub.line = () => { for (const f of Scrub.all) if (f.w) f.w.postMessage({ hold: !f.live && Scrub.all.some(o => o !== f && o.live && !o.full) }); };
+/* soft sheets: every `step`-th frame, `per` on a sheet in `cols` columns (the numbers in Production/higgsfield/soft.py) */
+const SOFT = { step: 2, cols: 5, per: 25 };
 
 /* desktop: one H.264 clip per shot, every frame kept; the clip under the scroll position is seeked to the exact frame.
    Clips are fetched whole (so a seek never waits for the network) and only the current shot and its two neighbours hold a decoder.
@@ -1582,7 +1644,7 @@ function bySeg(d, m){ return f => { let i = d.findIndex(e => f <= e); if (i < 0)
 function byAnchors(d, m){ return f => { let k = 0; while (k < d.length - 2 && f > d[k+1]) k++;
   const u = (f - d[k]) / (d[k+1] - d[k]);
   return { f: m[k] + Math.max(0, Math.min(1, u)) * (m[k+1] - m[k]), lo: 1, hi: m[m.length - 1] }; }; }
-const filmA = lite ? new Scrub($("#film"), "m", FA.total, hudA) : new VScrub($("#filmV"), "v", FA.clips, hudA, { dir: "m", total: FILM.Am.total, map: bySeg(FILM.Ad.seg, FILM.Am.seg) });
+const filmA = lite ? new Scrub($("#film"), "m", FA.total, hudA, { soft: "ms" }) : new VScrub($("#filmV"), "v", FA.clips, hudA, { dir: "m", total: FILM.Am.total, map: bySeg(FILM.Ad.seg, FILM.Am.seg) });
 filmA.note = loadNote($("#ldA"));
 filmA.onLoad = q => { $("#fbuf").style.width = (q * 100).toFixed(1) + "%"; if (q >= 1) setTimeout(() => { $("#fbuf").style.opacity = 0; }, 1200); };
 filmA.start(p => { $("#lbar").style.width = Math.min(100, p * 100) + "%"; if (p > 1){ const l = $("#loader"); if (l){ l.style.opacity = 0; setTimeout(() => l.remove(), 900); } filmA.set(filmA.cur); } });
@@ -1598,7 +1660,7 @@ function hudI(f){
   document.querySelectorAll("#steps li").forEach((li,k) => { li.classList.toggle("on", k === now); li.classList.toggle("done", k < now); });
   $("#stageText").textContent = lang === "ar" ? STAGES[now].dAr : STAGES[now].dEn;
 }
-const filmI = lite ? new Scrub($("#finCv"), "im", FI.total, hudI) : new VScrub($("#finV"), "vi", FI.clips, hudI, { dir: "im", total: FILM.Im.total, map: byAnchors(FILM.Id.anchors, FILM.Im.anchors) });
+const filmI = lite ? new Scrub($("#finCv"), "im", FI.total, hudI, { soft: "ims" }) : new VScrub($("#finV"), "vi", FI.clips, hudI, { dir: "im", total: FILM.Im.total, map: byAnchors(FILM.Id.anchors, FILM.Im.anchors) });
 filmI.note = loadNote($("#ldI"));
 /* scroll progress → frame at one steady speed, like the construction film (Jafar, 2026-11-28: resting on every stage and
    then running through the next one made this film feel as if it stuttered); the last frame holds for the final 3% */
@@ -1606,7 +1668,9 @@ filmI.map = p => 1 + Math.min(1, Math.max(0, p) / 0.97) * (FI.total - 1);
 /* this film loads in the background once the construction film is in (see `waits` and `onFull`), or at once when the
    viewer gets near it first */
 new IntersectionObserver((es, ob) => es.forEach(e => { if (e.isIntersecting){ ob.disconnect(); filmI.start(); } }), {rootMargin: "200% 0px"}).observe($("#fin"));
-if (lite) filmA.onFull = () => filmI.start(); else filmI.start();
+/* phones: as soon as the first film has its soft sheets, the second starts quietly and fetches only its own soft sheets
+   (0.7 MB); its tiles follow when the first film is complete or the viewer gets near */
+if (lite) filmA.onSoft = () => filmI.start(null, true); else filmI.start();
 
 /* ---------------- 03 reveal ---------------- */
 let revP = 0;

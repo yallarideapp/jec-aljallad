@@ -52,6 +52,13 @@ python3 tiles_m.py I ../../Source/tiles/im 60
 ```
 `assemble.py` prints the frame total and stage boundaries.
 
+Then the soft sheets, which let a phone's film move before its tiles are in (a small picture of every other frame;
+the number is the film's frame total):
+```bash
+python3 soft.py ../../Source/tiles/m 350 ../../Source/tiles/ms
+python3 soft.py ../../Source/tiles/im 224 ../../Source/tiles/ims
+```
+
 ## 4. Keep the page in step
 After a film file changes, run `python3 Production/higgsfield/stamps.py` (from the project folder): it gives only the changed files
 a new version stamp in `FV` in `Source/index.html`, so visitors download those again and keep the rest. Do not change `MV` by hand:
