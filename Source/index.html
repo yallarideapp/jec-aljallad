@@ -313,6 +313,8 @@ html[lang="ar"] .cap h2{font-size:clamp(1.8rem,3.6vw,3rem)}
 .steps{border-color:var(--line)}
 /* a way past each film for the visitor who came for the facts */
 .skip{position:absolute;top:84px;inset-inline-start:var(--gut);z-index:25;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;font-size:.84rem;font-weight:500;text-decoration:none;color:rgba(242,245,249,.92);background:rgba(4,17,31,.62);border:1px solid rgba(242,245,249,.28);border-radius:2px;transition:border-color .25s,color .25s}
+.film.st .skip{visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .25s}
+.film.st.in .skip{visibility:visible;opacity:1;transition:opacity .25s}
 .skip:hover{border-color:var(--gold-2);color:var(--gold-2)}
 .skip svg{width:15px;height:15px}
 .fin .skip{top:auto;bottom:30px}
@@ -621,10 +623,10 @@ html[lang="en"] .fgrid h4{font-family:var(--f-en)}
 <header class="nav" id="nav">
   <a class="brand" href="#top" aria-label="JEC | AlJallad Contracting"><img src="assets/logo.webp" alt="" width="44" height="44"><span class="bn"><b><span data-lang="ar">الجلاد للمقاولات</span><span data-lang="en">AlJallad Contracting</span></b><small><span data-lang="ar">JEC | ALJALLAD CONTRACTING</span><span data-lang="en">JEC | BUILDING TRUST. DELIVERING QUALITY.</span></small></span></a>
   <nav aria-label="main">
+    <a href="#filmSec"><span data-lang="ar">كيف نبني</span><span data-lang="en">How we build</span></a>
     <a href="#who"><span data-lang="ar">من نحن</span><span data-lang="en">About</span></a>
     <a href="#services"><span data-lang="ar">الخدمات</span><span data-lang="en">Services</span></a>
     <a href="#projects"><span data-lang="ar">المشاريع</span><span data-lang="en">Projects</span></a>
-    <a href="#filmSec"><span data-lang="ar">كيف نبني</span><span data-lang="en">How we build</span></a>
   </nav>
   <a class="ghost fill cta" href="#quote"><span data-lang="ar">اطلب عرض سعر</span><span data-lang="en">Request a quote</span></a>
   <button class="ghost lang" id="langBtn" type="button">EN</button>
@@ -636,11 +638,11 @@ html[lang="en"] .fgrid h4{font-family:var(--f-en)}
   <div class="dtop"><a class="brand" href="#top"><img src="assets/logo.webp" alt="" width="44" height="44"><span class="bn"><b><span data-lang="ar">الجلاد للمقاولات</span><span data-lang="en">AlJallad Contracting</span></b><small>JEC | ALJALLAD CONTRACTING</small></span></a><button class="ghost dx" id="drawerClose" type="button" aria-label="Close">×</button></div>
   <nav class="dlinks" aria-label="sections">
     <a href="#top"><span data-lang="ar">الرئيسية</span><span data-lang="en">Home</span></a>
+    <a href="#filmSec"><span data-lang="ar">كيف نبني (فيلم)</span><span data-lang="en">How we build (film)</span></a>
     <a href="#who"><span data-lang="ar">من نحن</span><span data-lang="en">About us</span></a>
     <a href="#services"><span data-lang="ar">الخدمات</span><span data-lang="en">Services</span></a>
     <a href="#sectors"><span data-lang="ar">القطاعات</span><span data-lang="en">Sectors</span></a>
     <a href="#projects"><span data-lang="ar">المشاريع</span><span data-lang="en">Projects</span></a>
-    <a href="#filmSec"><span data-lang="ar">كيف نبني (فيلم)</span><span data-lang="en">How we build (film)</span></a>
     <a href="#process"><span data-lang="ar">مراحل العمل</span><span data-lang="en">Our process</span></a>
     <a href="#fin"><span data-lang="ar">التشطيب الداخلي (فيلم)</span><span data-lang="en">Interior finishing (film)</span></a>
     <a href="#reveal"><span data-lang="ar">ما خلف السقف</span><span data-lang="en">Behind the ceiling</span></a>
@@ -676,6 +678,21 @@ html[lang="en"] .fgrid h4{font-family:var(--f-en)}
     <li><svg aria-hidden="true"><use href="#i-reno"/></svg><span data-lang="ar">ترميم وتعديل</span><span data-lang="en">Renovation</span></li>
     <li><svg aria-hidden="true"><use href="#i-plan"/></svg><span data-lang="ar">إدارة المشروع</span><span data-lang="en">Project management</span></li>
   </ul>
+</section>
+
+<!-- construction film: every shot starts and ends on a Blender render of the same model; Higgsfield adds realism and motion -->
+<section class="film" id="filmSec" aria-label="Construction film">
+  <div class="stage">
+    <div class="frame"><canvas id="film" role="img" aria-label="On a city plot the ground is excavated, foundations are poured, columns and slabs rise floor by floor, the stone facade and glazing are installed, the finished building stands on its street, then the camera walks through the entrance into the lobby"></canvas>
+    <div class="vwrap" id="filmV" aria-hidden="true" hidden></div>
+    <div class="ld" id="ldA" aria-hidden="true"><i></i><span data-lang="ar">جارٍ تحميل هذا المشهد</span><span data-lang="en">Loading this scene</span><b></b></div></div>
+    <div class="veil"></div>
+    <span class="dbg" id="dbg"></span>
+    <a class="skip" href="#clients"><span data-lang="ar">تخطَّ الفيلم</span><span data-lang="en">Skip the film</span><svg aria-hidden="true"><use href="#i-down"/></svg></a>
+    <div id="caps"></div>
+    <div class="hud"><span class="num" id="fnum">001</span><div class="track" id="track"><u id="fbuf"></u><i id="ftrack"></i></div><span class="phase" id="phase"></span></div>
+    <div class="loader" id="loader"><div><span>JEC</span><b><i id="lbar"></i></b></div></div>
+  </div>
 </section>
 
 <!-- the names on the company's real projects (from the projects list, so it follows the gallery) -->
@@ -741,21 +758,6 @@ html[lang="en"] .fgrid h4{font-family:var(--f-en)}
     <div class="filters" id="filters" role="group" aria-label="filter"></div>
     <div class="grid" id="grid"></div>
     <div class="pmore"><a class="ghost" href="https://www.instagram.com/jallad.contracting/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg><span data-lang="ar">كل المشاريع على إنستغرام</span><span data-lang="en">All projects on Instagram</span></a></div>
-  </div>
-</section>
-
-<!-- construction film: every shot starts and ends on a Blender render of the same model; Higgsfield adds realism and motion -->
-<section class="film" id="filmSec" aria-label="Construction film">
-  <div class="stage">
-    <div class="frame"><canvas id="film" role="img" aria-label="On a city plot the ground is excavated, foundations are poured, columns and slabs rise floor by floor, the stone facade and glazing are installed, the finished building stands on its street, then the camera walks through the entrance into the lobby"></canvas>
-    <div class="vwrap" id="filmV" aria-hidden="true" hidden></div>
-    <div class="ld" id="ldA" aria-hidden="true"><i></i><span data-lang="ar">جارٍ تحميل هذا المشهد</span><span data-lang="en">Loading this scene</span><b></b></div></div>
-    <div class="veil"></div>
-    <span class="dbg" id="dbg"></span>
-    <a class="skip" href="#process"><span data-lang="ar">تخطَّ الفيلم</span><span data-lang="en">Skip the film</span><svg aria-hidden="true"><use href="#i-down"/></svg></a>
-    <div id="caps"></div>
-    <div class="hud"><span class="num" id="fnum">001</span><div class="track" id="track"><u id="fbuf"></u><i id="ftrack"></i></div><span class="phase" id="phase"></span></div>
-    <div class="loader" id="loader"><div><span>JEC</span><b><i id="lbar"></i></b></div></div>
   </div>
 </section>
 
@@ -1685,6 +1687,8 @@ function renderServices(){
 function renderClients(){
   const names = [...new Set(PROJECTS.map(p => p.brand).filter(Boolean))];
   $("#clients").hidden = !names.length;
+  /* "skip the film" lands on the section after the film: the names strip, or the company section when the strip is hidden */
+  $("#filmSec .skip").setAttribute("href", names.length ? "#clients" : "#who");
   $("#clientList").innerHTML = names.map(n => `<li>${escH(n)}</li>`).join("");
 }
 let filt = "all";
@@ -1941,7 +1945,11 @@ if (window.gsap && window.ScrollTrigger){
   gsap.registerPlugin(ScrollTrigger);
   /* the iPhone address bar resizes the screen while you scroll; do not recompute every pinned section for that */
   ScrollTrigger.config({ignoreMobileResize: true});
-  ScrollTrigger.create({trigger:"#filmSec", start:"top top", end:"bottom bottom", onUpdate: s => { filmA.target = s.progress; }});
+  /* the first film sits right under the hero: its "skip" link shows once the film holds the screen, not while it is still
+     coming up under the hero (class st = this wiring is on; without it the link simply stays visible) */
+  const fsec = $("#filmSec"), held = s => fsec.classList.toggle("in", s.isActive);
+  fsec.classList.add("st");
+  ScrollTrigger.create({trigger:"#filmSec", start:"top top", end:"bottom bottom", onUpdate: s => { filmA.target = s.progress; }, onToggle: held, onRefresh: held});
   ScrollTrigger.create({trigger:"#fin", start:"top top", end:"bottom bottom", onUpdate: s => { filmI.target = s.progress; }});
   ScrollTrigger.create({trigger:"#reveal", start:"top top", end:"bottom bottom", scrub: true, onUpdate: s => setReveal(s.progress)});
 }

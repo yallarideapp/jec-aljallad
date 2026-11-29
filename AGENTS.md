@@ -22,14 +22,17 @@ the behaviours to keep, open requests, and the change log shared by Claude and C
   media in `v/` (exterior film clips), `vi/` (interior film clips), `tiles/` (phone frames), `media/` (hero and end videos),
   `renders/` (before/after, "behind the ceiling", the process still), `real/` (photos of the 14 real JEC projects),
   `assets/` (company logo, sector images).
-- One page, in this order (Jafar, 2026-11-28: the owner found the first version too plain, and the films came before anyone
-  knew who the company is): hero (headline, two buttons, a strip of the four scopes) → names of the real projects (`#clients`,
-  taken from `brand` in `PROJECTS`, hidden when there are none) → who we are (`#who`: statement, three points, a navy card of
-  figures counted from the page's own data) → services (`#services`, five cards) → sectors → real projects (filters, lightbox) →
-  construction film → process (9 numbered structural steps beside the picture, then the exterior finishing works) →
+- One page, in this order: hero (headline, two buttons, a strip of the four scopes) → construction film → names of the real
+  projects (`#clients`, taken from `brand` in `PROJECTS`, hidden when there are none) → who we are (`#who`: statement, three
+  points, a navy card of figures counted from the page's own data) → services (`#services`, five cards) → sectors → real
+  projects (filters, lightbox) → process (9 numbered structural steps beside the picture, then the exterior finishing works) →
   finishing film → behind the ceiling → before/after → finishing trades + renovation → quote (three steps, then the estimator:
   send to the company or WhatsApp, consent) → end → footer (four columns). `#privacy` and `#terms` open the legal overlay.
-  The facts come before the films, and each film has a "skip the film" link (`.skip`) to the section after it.
+  The construction film stays right under the hero: on 2026-11-28 it was moved below the projects so the company's facts came
+  first, and the next day Jafar asked for it back («رجعه زي ما كان السكرول بالهون بيج»); do not move it down again unless he
+  asks. Each film has a "skip the film" link (`.skip`) to the section after it; the first film's link shows only while the
+  film holds the screen (`.film.st.in`), so it does not appear under the hero, and `renderClients()` points it at `#who`
+  when the names strip is hidden. The side menu and the top bar list the sections in the page's order.
 - Look (2026-11-28), from the company's own logo and posts: navy `--ink`/`--char`/`--char-2` and gold `--gold`, with white
   (`--paper`) and cool grey (`--mist`) sections in between (`.s`, `.s.alt`, `.s.lt`, `.s.mist`). Headings in Alexandria
   (Arabic) and Jost (English) 600; body IBM Plex Sans Arabic / Jost. One mark for every section title: the gold slash before
