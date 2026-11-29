@@ -22,26 +22,31 @@ the behaviours to keep, open requests, and the change log shared by Claude and C
   media in `v/` (exterior film clips), `vi/` (interior film clips), `tiles/` (phone frames), `media/` (hero and end videos),
   `renders/` (before/after, "behind the ceiling", the process still), `real/` (photos of the 14 real JEC projects),
   `assets/` (company logo, sector images).
-- One page, in this order: hero (headline, two buttons, a strip of the four scopes) → construction film → names of the real
-  projects (`#clients`, taken from `brand` in `PROJECTS`, hidden when there are none) → who we are (`#who`: statement, three
-  points, a navy card of figures counted from the page's own data) → services (`#services`, five cards) → sectors → real
-  projects (filters, lightbox) → process (9 numbered structural steps beside the picture, then the exterior finishing works) →
-  finishing film → behind the ceiling → before/after → finishing trades + renovation → quote (three steps, then the estimator:
-  send to the company or WhatsApp, consent) → end → footer (four columns). `#privacy` and `#terms` open the legal overlay.
-  The construction film stays right under the hero: on 2026-11-28 it was moved below the projects so the company's facts came
-  first, and the next day Jafar asked for it back («رجعه زي ما كان السكرول بالهون بيج»); do not move it down again unless he
-  asks. Each film has a "skip the film" link (`.skip`) to the section after it; the first film's link shows only while the
-  film holds the screen (`.film.st.in`), so it does not appear under the hero, and `renderClients()` points it at `#who`
-  when the names strip is hidden. The side menu and the top bar list the sections in the page's order.
-- Look (2026-11-28), from the company's own logo and posts: navy `--ink`/`--char`/`--char-2` and gold `--gold`, with white
-  (`--paper`) and cool grey (`--mist`) sections in between (`.s`, `.s.alt`, `.s.lt`, `.s.mist`). Headings in Alexandria
-  (Arabic) and Jost (English) 600; body IBM Plex Sans Arabic / Jost. One mark for every section title: the gold slash before
-  it (`.shead::before`). Photos and navy cards have one cut corner (`.cut`). Line icons come from the `<symbol>` set at the
-  top of `<body>` (`icon(name)`; `ic` in `TRADES` and `SERVICES`). Numbers only where the order is real (process steps, quote
-  steps, film stages). No label above every heading, no arrows in buttons, sentence case in English. The figures on the
-  company card are set in `renderProjects()` from `PROJECTS`, `CATS`, `SKELETON`, `TRADES` and `SERVICES`; never type a
-  number there by hand, and never add a figure the data does not hold (years, clients, areas, awards).
-  The admin panel keeps its own older colours.
+- One page, in the first version's order (Jafar, 2026-11-29: "bring back the old order, the colours were nicer too"; for a
+  day the company's facts came before the films, and he found the old order easier to follow): hero (headline, two buttons,
+  a strip of the four scopes) → construction film → who we are (`#who`: statement, three points, a card of figures counted
+  from the page's own data) → process (9 numbered structural steps beside the picture, then the exterior finishing works) →
+  finishing film → behind the ceiling → before/after → finishing trades + renovation → sectors → names of the real projects
+  (`#clients`, taken from `brand` in `PROJECTS`, hidden when there are none) → real projects (filters, lightbox) → services
+  (`#services`, five cards) → quote (three steps, then the estimator: send to the company or WhatsApp, consent) → end →
+  footer (four columns). `#privacy` and `#terms` open the legal overlay. Do not reorder the page again unless he asks.
+  Each film has a "skip the film" link (`.skip`) to the section after it; the first film's link shows only while the film
+  holds the screen (`.film.st.in`), so it does not appear under the hero. The side menu and the top bar list the sections
+  in the page's order.
+- Look: the first version's colours with the 28 Nov components. Colours (back since 2026-11-29; the navy, gold and white
+  of 28 Nov lasted a day): near-black `--ink` #0B0B0C, charcoal `--char` #141415 and `--char-2` #1C1C1E, bone text `--bone`
+  #EEE9E1, champagne gold `--gold` #CDB27E / `--gold-2` #E3CDA0. Every section is dark and the two tones take turns:
+  `.s` and `.s.mist` are near-black, `.s.alt` and `.s.lt` are charcoal (the names `lt`, `mist`, `--paper`, `--text`,
+  `--slate`, `--rule` are left from the white sections and now hold the dark values); a card sits in the other tone with a
+  hairline border. Do not bring back white or navy sections unless Jafar asks. Kept from 28 Nov: headings in Alexandria
+  (Arabic) and Jost (English) 600, body IBM Plex Sans Arabic / Jost; the gold slash before every section title
+  (`.shead::before`); one cut corner on photos and feature cards (`.cut`); line icons from the `<symbol>` set at the top of
+  `<body>` (`icon(name)`; `ic` in `TRADES` and `SERVICES`); the top bar with brand, links and the quote button; services as
+  icon cards, the process as a numbered timeline, trades as icon tiles, three steps before the estimator. Numbers only
+  where the order is real (process steps, quote steps, film stages). No label above every heading, no arrows in buttons,
+  sentence case in English. The figures on the company card are set in `renderProjects()` from `PROJECTS`, `CATS`,
+  `SKELETON`, `TRADES` and `SERVICES`; never type a number there by hand, and never add a figure the data does not hold
+  (years, clients, areas, awards). The admin panel has the same charcoal and gold.
   The company sections come from the first JEC site (2026-11-18), restyled into this design. The estimator's choices and the
   built-in project list (`TRADES`, `CATS`, `SUBS`, `SCOPES`, `STARTS`, `DRAW`, `PROJECTS`) live in `Source/shared/data.js`, shared
   by the page, the admin panel and the server; `SKELETON`, `SERVICES`, `FILTERS`, `LEGAL`, `CFG` stay in the script of index.html.
